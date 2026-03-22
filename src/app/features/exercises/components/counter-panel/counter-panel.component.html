@@ -1,0 +1,12 @@
+<article class='card flex flex-col gap-2'>
+  <h3 class='text-base font-bold'>{{ title }}</h3>
+  <p>Valor actual: {{ count }}</p>
+  <div class='flex gap-2'>
+    <button type='button' class='btn btn-primary cursor-pointer' (click)='decrease()'>
+      -1
+    </button>
+    <button type='button' class='btn btn-primary cursor-pointer' (click)='increase()'>
+      +1
+    </button>
+  </div>
+</article>

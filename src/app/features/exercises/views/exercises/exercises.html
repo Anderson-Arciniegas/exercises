@@ -1,0 +1,113 @@
+<section class="flex flex-col justify-start items-center my-10">
+  <section class="flex flex-col gap-8 container">
+    <h1 class="text-2xl font-bold">Exercises</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 1</h2>
+        <p>Return a inverted string</p>
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-row justify-start items-center gap-2">
+            <input type="text" class="input" #input />
+            <button class="btn btn-primary cursor-pointer" (click)="invertString(input.value)">
+              Invert
+            </button>
+          </div>
+          <p>Result: {{ invertResult() }}</p>
+        </div>
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 2</h2>
+        <p>Find the most frequent number in an array</p>
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-row justify-start items-center gap-2">
+            <button class="btn btn-primary cursor-pointer" (click)="findArrayFrequentNumber()">
+              Find number
+            </button>
+          </div>
+          <p>Result: {{ frequentResult() }}</p>
+        </div>
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 3</h2>
+        <p>Group objects by role</p>
+        <pre class="text-xs bg-base-200 rounded p-2 overflow-auto">{{
+          groupedByRole() | json
+        }}</pre>
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 4</h2>
+        <p>Angular component with Input and Output</p>
+        <app-counter-panel
+          [title]="'Counter child component'"
+          [count]="counter()"
+          (countChanged)="onCounterChanged($event)"
+        />
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 5</h2>
+        <p>Observable that emits every second</p>
+        <p>Tick: {{ ticks$ | async }}</p>
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 6</h2>
+        <p>Filter a list using RxJS</p>
+        <input
+          type="text"
+          class="input"
+          [formControl]="searchControl"
+          placeholder="Type to filter..."
+        />
+        @if (filteredItems$ | async; as filteredItems) {
+        <ul class="list-disc pl-5">
+          @for (item of filteredItems; track item) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+        }
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 7</h2>
+        <p>Reactive form with validations</p>
+        <form class="flex flex-col gap-2" [formGroup]="contactForm" (ngSubmit)="saveContact()">
+          <input type="text" class="input" formControlName="name" placeholder="Name" />
+          @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+          <small class="text-error">Name is required (min 3 chars).</small>
+          }
+
+          <input type="email" class="input" formControlName="email" placeholder="Email" />
+          @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+          <small class="text-error">Enter a valid email.</small>
+          }
+
+          <input type="number" class="input" formControlName="age" placeholder="Age" />
+          @if (contactForm.controls.age.touched && contactForm.controls.age.invalid) {
+          <small class="text-error">Age must be 18 or more.</small>
+          }
+
+          <button type="submit" class="btn btn-primary cursor-pointer">Save</button>
+        </form>
+        @if (submittedValue(); as saved) {
+        <p class="text-sm">Saved: {{ saved.name }} - {{ saved.email }} - {{ saved.age }}</p>
+        }
+      </div>
+
+      <div class="card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">Exercise 8</h2>
+        <p>Consume an API and display results</p>
+        @if (apiUsers$ | async; as users) {
+        <ul class="list-disc pl-5">
+          @for (user of users; track user.id) {
+          <li>{{ user.name }} ({{ user.email }})</li>
+          }
+        </ul>
+        }
+      </div>
+    </div>
+  </section>
+</section>

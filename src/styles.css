@@ -1,3 +1,101 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+
+/* =========================
+   Tema base (Tailwind v4)
+   ========================= */
+@theme {
+  --color-bg: #f8fafc; /* slate-50 */
+  --color-fg: #0f172a; /* slate-900 */
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0; /* slate-200 */
+  --color-muted: #64748b; /* slate-500 */
+  --color-placeholder: #94a3b8; /* slate-400 */
+
+  --color-primary: #2563eb; /* blue-600 */
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #7c3aed; /* violet-600 */
+  --color-accent: #f59e0b; /* amber-500 */
+
+  --color-success: #16a34a; /* green-600 */
+  --color-warning: #d97706; /* amber-600 */
+  --color-danger: #dc2626; /* red-600 */
+}
+
+/* =========================
+   Base + componentes reutilizables
+   ========================= */
+@layer base {
+  html {
+    @apply bg-bg text-fg;
+  }
+
+  body {
+    @apply bg-bg text-fg;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-surface p-4 shadow-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors
+      focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary/90 focus-visible:ring-secondary;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-fg hover:bg-primary/10 focus-visible:ring-primary;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-placeholder
+      outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  .label {
+    @apply text-sm font-medium text-muted;
+  }
+
+  .helper-text {
+    @apply text-xs text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .badge-primary {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .badge-success {
+    @apply bg-success text-white;
+  }
+
+  .badge-warning {
+    @apply bg-warning text-white;
+  }
+
+  .badge-danger {
+    @apply bg-danger text-white;
+  }
+
+  .link {
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary/80;
+  }
+
+  .hr {
+    @apply my-4 border-border;
+  }
+}

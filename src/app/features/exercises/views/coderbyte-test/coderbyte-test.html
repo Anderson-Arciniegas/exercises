@@ -1,0 +1,16 @@
+<section class="coderbyte">
+  <header class="coderbyte__header">
+    <h1 class="coderbyte__title">Coderbyte — repaso técnico</h1>
+    <p class="coderbyte__lead">
+      Las funciones están en <code>coderbyte-test.ts</code>: strings, números, arrays, pilas,
+      búsqueda binaria y patrones típicos de frontend (debounce, memoize, deep clone).
+    </p>
+    <button type="button" class="coderbyte__btn" (click)="runSelfTests()">
+      Ejecutar auto-comprobaciones
+    </button>
+  </header>
+
+  @if (selfTestLines().length > 0) {
+    <pre class="coderbyte__output" role="status">{{ selfTestLines().join('\n') }}</pre>
+  }
+</section>
